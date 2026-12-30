@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آکادمی جامع گرامر انگلیسی | مرجع کامل A1 تا C1</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+          <h1>آکادمی گرامر</h1>
+          <span>مرجع جامع A1 تا C1</span>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebar" title="بستن منو">✕</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>پیشرفت کلی شما</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="completedCount">0 از 0 درس</span>
+          <span id="xpBadge">⭐ 0 امتیاز</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-view="dashboard">
+          <span>🏠</span> داشبورد و مرور سریع
+        </button>
+        <button class="nav-btn" data-view="lessons">
+          <span>📚</span> درس‌نامه‌های جامع
+        </button>
+        <button class="nav-btn" data-view="quiz">
+          <span>🎯</span> آزمون‌های تعاملی
+        </button>
+        <button class="nav-btn" data-view="flashcards">
+          <span>🗂️</span> فلش‌کارت فرمول‌ها
+        </button>
+        <button class="nav-btn" data-view="bookmarks">
+          <span>🔖</span> نشان‌شده‌ها
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-outline w-full" id="themeToggle">
+          <span id="themeIcon">🌙</span> تغییر تم (روشن / تاریک)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="openSidebar" title="باز کردن منو">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="جستجو در درس‌ها، فرمول‌ها و نکات (مثلاً: passive, شرطی، حال کامل)..." />
+        </div>
+        <div class="level-filters" id="topLevelFilters">
+          <button class="chip active" data-level="ALL">همه سطوح</button>
+          <button class="chip" data-level="A1-A2">مبتدی</button>
+          <button class="chip" data-level="B1-B2">متوسط</button>
+          <button class="chip" data-level="C1">پیشرفته</button>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="badge-glow">مرجع کامل آموزشی</span>
+            <h2>تمام گرامر انگلیسی در یک اپلیکیشن</h2>
+            <p>از زمان‌های پایه و حروف اضافه تا جملات شرطی، مجهول، نقل قول غیرمستقیم و ساختارهای پیشرفته C1؛ همراه با فرمول، مثال‌های ترجمه‌شده، نکات کلیدی، اشتباهات رایج و آزمون‌های تعاملی.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="switchView('lessons')">شروع یادگیری درس‌ها</button>
+              <button class="btn-secondary" onclick="switchView('quiz')">شروع آزمون جامع</button>
+            </div>
+          </div>
+          <div class="hero-stats-grid">
+            <div class="stat-box">
+              <strong id="statTotalLessons">0</strong>
+              <span>درس‌نامه کامل</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statTotalQuestions">0</strong>
+              <span>سوال تستی</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statStreak">0</strong>
+              <span>امتیاز آزمون</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statBookmarks">0</strong>
+              <span>درس نشان‌شده</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h3>دسته‌بندی موضوعات اصلی</h3>
+          <p>برای شروع سریع، یکی از بخش‌ها را انتخاب کنید</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section id="view-lessons" class="view">
+        <div class="lessons-layout">
+          <div class="lessons-list-pane" id="lessonsListPane"></div>
+          <article class="lesson-detail-pane" id="lessonDetailPane">
+            <div class="empty-state">یک درس را از لیست انتخاب کنید تا جزئیات کامل آن نمایش داده شود.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-quiz" class="view">
+        <div class="quiz-setup-card" id="quizSetup">
+          <h2>آزمون تعاملی گرامر</h2>
+          <p>سطح و موضوع دلخواه را انتخاب کنید و دانش خود را با بازخورد آنی بسنجید.</p>
+          <div class="form-row">
+            <label>انتخاب مبحث:
+              <select id="quizCategorySelect">
+                <option value="ALL">همه مباحث (آزمون جامع)</option>
+              </select>
+            </label>
+            <label>سطح دشواری:
+              <select id="quizLevelSelect">
+                <option value="ALL">همه سطوح</option>
+                <option value="A1-A2">مبتدی (A1-A2)</option>
+                <option value="B1-B2">متوسط (B1-B2)</option>
+                <option value="C1">پیشرفته (C1)</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn-primary" id="startQuizBtn">شروع آزمون</button>
+        </div>
+
+        <div class="quiz-play-card hidden" id="quizPlay">
+          <div class="quiz-top">
+            <span id="quizProgressText">سوال 1 از 10</span>
+            <span id="quizCurrentScore">امتیاز: 0</span>
+          </div>
+          <div class="quiz-q-meta">
+            <span class="badge" id="quizQLevel">B1-B2</span>
+            <span class="badge badge-soft" id="quizQTopic">Tenses</span>
+          </div>
+          <div class="quiz-question" id="quizQuestionText"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <div class="quiz-actions">
+            <button class="btn-outline" id="quitQuizBtn">خروج از آزمون</button>
+            <button class="btn-primary hidden" id="nextQuestionBtn">سوال بعدی</button>
+          </div>
+        </div>
+
+        <div class="quiz-result-card hidden" id="quizResult">
+          <h2>نتیجه آزمون</h2>
+          <div class="score-circle">
+            <span id="finalPercent">0%</span>
+          </div>
+          <p id="finalSummary"></p>
+          <div class="hero-actions" style="justify-content:center;">
+            <button class="btn-primary" id="retryQuizBtn">آزمون مجدد</button>
+            <button class="btn-secondary" onclick="switchView('lessons')">مرور درس‌ها</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-flashcards" class="view">
+        <div class="section-heading">
+          <h3>فلش‌کارت فرمول‌ها و کاربردها</h3>
+          <p>روی کارت کلیک کنید تا فرمول، مثال و توضیح فارسی نمایش داده شود.</p>
+        </div>
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span class="badge" id="fcLevel">A1-A2</span>
+                <h3 id="fcTitle">Present Simple</h3>
+                <p>برای دیدن فرمول و مثال کلیک کنید</p>
+              </div>
+              <div class="flashcard-back">
+                <div class="formula-box" id="fcFormula"></div>
+                <p class="fc-desc" id="fcDesc"></p>
+                <div class="fc-example" id="fcExample"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="btn-outline" id="prevCardBtn">→ قبلی</button>
+            <span id="fcCounter">1 / 12</span>
+            <button class="btn-primary" id="nextCardBtn">بعدی ←</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-bookmarks" class="view">
+        <div class="section-heading">
+          <h3>درس‌های نشان‌شده</h3>
+          <p>درس‌هایی که برای مرور سریع ذخیره کرده‌اید.</p>
+        </div>
+        <div class="category-grid" id="bookmarksGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
